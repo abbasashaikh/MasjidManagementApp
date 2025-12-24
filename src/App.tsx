@@ -7,6 +7,7 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { RouteGuard } from '@/components/common/RouteGuard';
 import { Toaster } from '@/components/ui/toaster';
 
+// AppContent 必须在 Router 内部才能使用 useLocation
 function AppContent() {
   const location = useLocation();
   const isLoginPage = location.pathname === '/login';
@@ -43,6 +44,7 @@ function AppContent() {
   );
 }
 
+// 组件层级: Router > AuthProvider > RouteGuard > AppContent
 const App: React.FC = () => {
   return (
     <Router>
